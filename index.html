@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RANNY DATA HUB</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #000000;
+        color: white;
+    }
+
+    header {
+        background: #000000;
+        color: #008cff;
+        text-align: center;
+        padding: 30px 15px;
+        border-bottom: 2px solid #008cff;
+    }
+
+    header h1 {
+        color: #008cff;
+        font-size: 30px;
+    }
+
+    header p {
+        color: white;
+    }
+
+    .container {
+        padding: 20px;
+        max-width: 600px;
+        margin: auto;
+        background: #000000;
+    }
+
+    .card {
+        background: #000000;
+        color: white;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 12px;
+        border: 1px solid #008cff;
+    }
+
+    h2, label {
+        color: #008cff;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 13px;
+        margin: 10px 0;
+        background: #000000;
+        color: white;
+        border: 1px solid #008cff;
+        border-radius: 7px;
+    }
+
+    select option {
+        background: black;
+        color: white;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        background: #008cff;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #005bbb;
+    }
+
+    #message {
+        color: #00aaff;
+    }
+
+    footer {
+        background: #000000;
+        color: #008cff;
+        text-align: center;
+        padding: 20px;
+        border-top: 2px solid #008cff;
+    }
+</style>
+
+</head><body><header>
+    <h1>RANNY DATA HUB</h1>
+    <p>Your Reliable Data Store</p>
+</header><div class="container"><div class="card">
+
+    <h2>BUY DATA BUNDLES</h2>
+
+    <label>Select Network</label>
+
+    <select id="network">
+        <option value="MTN">MTN</option>
+        <option value="Telecel">Telecel</option>
+        <option value="AT">AT</option>
+    </select>
+
+    <label>Select Data Bundle</label>
+
+    <select id="bundle">
+        <option value="10">1GB - GH₵10</option>
+        <option value="18">2GB - GH₵18</option>
+        <option value="40">5GB - GH₵40</option>
+        <option value="75">10GB - GH₵75</option>
+    </select>
+
+    <label>Phone Number</label>
+
+    <input
+        type="tel"
+        id="phone"
+        placeholder="Enter phone number"
+    >
+
+    <button onclick="buyData()">
+        CONTINUE
+    </button>
+
+    <p id="message"></p>
+
+</div>
+
+</div><footer>
+    <p>© 2026 RANNY DATA HUB</p>
+    <p>FAST • RELIABLE • AFFORDABLE</p>
+</footer><script>
+function buyData() {
+
+    let network = document.getElementById("network").value;
+
+    let bundle = document.getElementById("bundle").value;
+
+    let phone = document.getElementById("phone").value;
+
+    if (!/^\d{10}$/.test(phone)) {
+        document.getElementById("message").innerText =
+        "Please enter a valid 10-digit phone number.";
+        return;
+    }
+
+    document.getElementById("message").innerText =
+    "Selected " + network +
+    " data. Price: GH₵" + bundle +
+    ". Payment integration coming soon.";
+}
+</script></body>
+</html>
